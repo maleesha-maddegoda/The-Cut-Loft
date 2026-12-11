@@ -1,12 +1,12 @@
-# AGENT.md – Salon D3
+# AGENT.md – The Cut Loft (formerly Salon D3)
 
 Guidance for any AI agent / developer working on this project.
 
 ## Project
-Frontend-only marketing site for **Salon D3 – Unisex Salon**. Static HTML/CSS/JS, hosted on **Vercel** (no build step, no backend).
+Frontend-only marketing site for **The Cut Loft (formerly Salon D3) – Unisex Salon**. Static HTML/CSS/JS, hosted on **Vercel** (no build step, no backend).
 
 ## Business facts (single source of truth)
-- Phone / WhatsApp: 076 243 1629 (wa.me number `94762431629`)
+- Phone / WhatsApp: 070 511 9009 (wa.me number `94705119009`)
 - Hours: Open daily, 9:00 AM – 8:00 PM
 - Notes: Walk-ins Welcome | Hygienic & Professional Service
 - Prices: Hair Cut Rs 700 · Beard Rs 500 · Black Colour Rs 700 · School Cut Rs 400 · Shape Cut Rs 500 · Cleanup Rs 1500

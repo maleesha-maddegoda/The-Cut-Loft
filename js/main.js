@@ -1,13 +1,13 @@
 (() => {
-  const WA_NUMBER = '94762431629';
+  const WA_NUMBER = '94705119009';
   const waUrl = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
   // WhatsApp links
   document.querySelectorAll('.wa-link').forEach((a) => {
     const service = a.dataset.service;
     a.href = waUrl(service
-      ? `Hi Salon D3, I'd like to book a ${service}.`
-      : "Hi Salon D3, I'd like to make an enquiry / booking.");
+      ? `Hi The Cut Loft, I'd like to book a ${service}.`
+      : "Hi The Cut Loft, I'd like to make an enquiry / booking.");
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 
