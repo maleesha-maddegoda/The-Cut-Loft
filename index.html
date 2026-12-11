@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salon D3 – Unisex Salon</title>
+  <meta name="description" content="Salon D3 – Unisex Salon. Hair cuts, beard, colour, cleanup. Open daily 9AM–8PM. Walk-ins welcome. Contact via WhatsApp: 076 243 1629.">
+  <meta name="theme-color" content="#0D0D0D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- LOADING SCREEN -->
+  <div id="loader" aria-label="Welcome">
+    <div class="loader-bg"></div>
+    <div class="loader-content">
+      <p class="eyebrow">Unisex Salon</p>
+      <h1 class="logo"><img class="logo-img" src="assets/images/logo-white.png" alt="Salon D3"></h1>
+      <p class="tagline">Sharp cuts. Clean style.</p>
+      <button id="enterBtn" class="btn btn-light">
+        <svg class="scissor" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+        <span>Let's CUT</span>
+      </button>
+    </div>
+    <div id="shards"></div>
+    <svg id="cracks" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <!-- SITE -->
+  <div id="site">
+    <header class="nav" id="nav">
+      <a href="#home" class="nav-logo" aria-label="Salon D3"><img class="logo-img" src="assets/images/logo-white.png" alt="Salon D3"><span class="brand-name">Salon <b>D3</b></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-light btn-sm wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-inner reveal">
+        <p class="eyebrow">Salon D3 · Unisex Salon</p>
+        <h2>Look sharp.<br>Feel <em>unstoppable.</em></h2>
+        <p class="lead">Hygienic &amp; professional service for men and women. Walk-ins welcome — open daily 9:00 AM – 8:00 PM.</p>
+        <div class="hero-cta">
+          <a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="btn btn-outline" href="#pricing">View Prices</a>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Hair Cut</span><span>Beard</span><span>Black Colour</span><span>School Cut</span><span>Shape Cut</span><span>Cleanup</span>
+          <span>Hair Cut</span><span>Beard</span><span>Black Colour</span><span>School Cut</span><span>Shape Cut</span><span>Cleanup</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / CATEGORIES -->
+    <section id="services" class="section light">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow dark">What we do</p>
+          <h2>Our Services</h2>
+          <p class="sub">Tap any service to enquire or book instantly on WhatsApp.</p>
+        </div>
+        <div class="cards">
+          <a class="card reveal wa-link" data-service="Hair Cut" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/haircut.jpg" alt="Hair cut" loading="lazy">
+            <div class="card-body"><h3>Hair Cut</h3><p>Clean, precise cuts tailored to you.</p><span class="price">Rs 700</span></div>
+          </a>
+          <a class="card reveal wa-link" data-service="Beard" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/beard.jpg" alt="Beard trim" loading="lazy">
+            <div class="card-body"><h3>Beard</h3><p>Shaping and trimming with a razor finish.</p><span class="price">Rs 500</span></div>
+          </a>
+          <a class="card reveal wa-link" data-service="Black Colour" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/colour.jpg" alt="Black colour" loading="lazy">
+            <div class="card-body"><h3>Black Colour</h3><p>Rich, even black colour application.</p><span class="price">Rs 700</span></div>
+          </a>
+          <a class="card reveal wa-link" data-service="School Cut" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/hero.jpg" alt="School cut" loading="lazy">
+            <div class="card-body"><h3>School Cut</h3><p>Neat, tidy and school-ready.</p><span class="price">Rs 400</span></div>
+          </a>
+          <a class="card reveal wa-link" data-service="Shape Cut" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/tools.jpg" alt="Shape cut" loading="lazy">
+            <div class="card-body"><h3>Shape Cut</h3><p>Sharp outlines and defined shape-ups.</p><span class="price">Rs 500</span></div>
+          </a>
+          <a class="card reveal wa-link" data-service="Cleanup" href="#" target="_blank" rel="noopener">
+            <img src="assets/images/cleanup.jpg" alt="Facial cleanup" loading="lazy">
+            <div class="card-body"><h3>Cleanup</h3><p>Deep cleansing for fresh, glowing skin.</p><span class="price">Rs 1500</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section dark">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Transparent pricing</p>
+          <h2>Price List</h2>
+        </div>
+        <ul class="price-list reveal">
+          <li><span>Hair Cut</span><i></i><b>Rs 700</b></li>
+          <li><span>Beard</span><i></i><b>Rs 500</b></li>
+          <li><span>Black Colour</span><i></i><b>Rs 700</b></li>
+          <li><span>School Cut</span><i></i><b>Rs 400</b></li>
+          <li><span>Shape Cut</span><i></i><b>Rs 500</b></li>
+          <li><span>Cleanup</span><i></i><b>Rs 1500</b></li>
+        </ul>
+        <p class="note reveal">Walk-ins Welcome &nbsp;|&nbsp; Hygienic &amp; Professional Service</p>
+        <div class="center reveal"><a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener">Book via WhatsApp</a></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section light subtle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow dark">The vibe</p>
+          <h2>Inside Salon D3</h2>
+        </div>
+        <div class="gallery">
+          <img class="reveal" src="assets/images/loading-bg.jpg" alt="Salon interior" loading="lazy">
+          <img class="reveal" src="assets/images/hero.jpg" alt="Barber at work" loading="lazy">
+          <img class="reveal" src="assets/images/tools.jpg" alt="Salon tools" loading="lazy">
+          <img class="reveal" src="assets/images/beard.jpg" alt="Beard trim" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section dark elevated">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Contact &amp; Location</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="info-item"><small>Phone / WhatsApp</small><a href="tel:+94762431629">076 243 1629</a></div>
+            <div class="info-item"><small>Hours</small><p>Open Daily<br>9:00 AM – 8:00 PM</p></div>
+            <div class="info-item"><small>Walk-ins</small><p>Welcome — no appointment needed</p></div>
+            <div class="contact-btns">
+              <a class="btn btn-light wa-link" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a class="btn btn-outline" href="tel:+94762431629">Call Now</a>
+              <a class="btn btn-outline" href="https://maps.app.goo.gl/fdN78Q7DzGnHiQAt7" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </div>
+          <div class="map reveal" id="location">
+            <!-- TODO: replace src with the exact Google Maps embed link of the salon -->
+            <iframe title="Salon D3 location" src="https://www.google.com/maps?q=6.855093,80.058582&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container foot-inner">
+        <div>
+          <div class="nav-logo"><img class="logo-img" src="assets/images/logo-white.png" alt="Salon D3"><span class="brand-name">Salon <b>D3</b></span></div>
+          <p>Unisex Salon · Hygienic &amp; Professional Service</p>
+        </div>
+        <div>
+          <p>Open Daily · 9:00 AM – 8:00 PM</p>
+          <p><a href="tel:+94762431629">076 243 1629</a></p>
+        </div>
+        <div class="foot-links">
+          <a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+        </div>
+      </div>
+      <p class="copy">© <span id="year"></span> Salon D3. All rights reserved.</p>
+    </footer>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+      <a href="#home" data-target="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a href="#services" data-target="services"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span>Services</span></a>
+      <a href="#pricing" data-target="pricing"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><span>Prices</span></a>
+      <a href="#contact" data-target="contact"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg><span>Contact</span></a>
+      <a class="wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.500 7.800L3 21l1.300-4.400A9 9 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>
+    </nav>
+
+    <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.7 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10 10 0 0 1-1.500-5.200C5.600 10 10.300 5.400 16 5.400s10.400 4.600 10.400 10.200S21.700 25.800 16 25.800zm5.700-7.500c-.3-.2-1.800-.9-2.100-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7 0a8.400 8.400 0 0 1-4.200-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100 2.100 3.300 5.200 4.600c1.900.8 2.700.9 3.600.7.600-.1 1.800-.7 2-1.500.3-.7.300-1.300.2-1.500s-.3-.2-.6-.4z"/></svg>
+    </a>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
