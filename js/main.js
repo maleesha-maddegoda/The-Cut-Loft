@@ -13,8 +13,6 @@
 
   const loader = document.getElementById('loader');
   const site = document.getElementById('site');
-  const shardsEl = document.getElementById('shards');
-  const cracksEl = document.getElementById('cracks');
   const enterBtn = document.getElementById('enterBtn');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,94 +23,71 @@
     initReveal();
   }
 
-  // ----- Glass break -----
-  function breakGlass(cx, cy) {
+  // ----- Scissor cut transition -----
+  // 1) scissors snip across the middle of the screen leaving a cut line
+  // 2) the screen splits into two halves that slide apart, revealing home
+  function cutScreen() {
     const W = innerWidth, H = innerHeight;
-    const COLS = W < 700 ? 6 : 10, ROWS = W < 700 ? 9 : 7;
-    const cw = W / COLS, ch = H / ROWS;
+    const content = loader.querySelector('.loader-content');
+    const bg = loader.querySelector('.loader-bg');
 
-    // jittered grid points
-    const pts = [];
-    for (let r = 0; r <= ROWS; r++) {
-      pts[r] = [];
-      for (let c = 0; c <= COLS; c++) {
-        const edgeX = c === 0 || c === COLS, edgeY = r === 0 || r === ROWS;
-        pts[r][c] = [
-          c * cw + (edgeX ? 0 : (Math.random() - .5) * cw * .7),
-          r * ch + (edgeY ? 0 : (Math.random() - .5) * ch * .7),
-        ];
-      }
-    }
-
-    // hide content, show shards
-    loader.querySelector('.loader-content').style.visibility = 'hidden';
-    loader.querySelector('.loader-bg').style.visibility = 'hidden';
+    // Build two halves from clones of the loader (frozen, no replayed animations)
+    const bgTransform = getComputedStyle(bg).transform;
+    const makeHalf = (clip) => {
+      const h = document.createElement('div');
+      h.className = 'cut-half';
+      h.style.clipPath = clip;
+      const b = bg.cloneNode(true);
+      b.style.animation = 'none';
+      b.style.transform = bgTransform === 'none' ? '' : bgTransform;
+      const c = content.cloneNode(true);
+      c.removeAttribute('id');
+      c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      c.querySelectorAll('*').forEach((n) => { n.style.animation = 'none'; n.style.opacity = 1; n.style.transform = 'none'; });
+      c.style.visibility = 'visible';
+      h.append(b, c);
+      return h;
+    };
+    const top = makeHalf('inset(0 0 50% 0)');
+    const bottom = makeHalf('inset(50% 0 0 0)');
+    loader.append(top, bottom);
+    content.style.visibility = 'hidden';
+    bg.style.visibility = 'hidden';
     loader.style.background = 'transparent';
 
-    // cracks radiating from click
-    const NS = 'http://www.w3.org/2000/svg';
-    cracksEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const n = 14;
-    for (let i = 0; i < n; i++) {
-      const ang = (i / n) * Math.PI * 2 + Math.random() * .3;
-      const len = Math.max(W, H) * (.35 + Math.random() * .5);
-      const l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', cx); l.setAttribute('y1', cy);
-      l.setAttribute('x2', cx + Math.cos(ang) * len); l.setAttribute('y2', cy + Math.sin(ang) * len);
-      l.style.strokeDasharray = len; l.style.strokeDashoffset = len;
-      l.style.transition = `stroke-dashoffset ${.18 + Math.random() * .12}s ease-out`;
-      cracksEl.appendChild(l);
-      requestAnimationFrame(() => requestAnimationFrame(() => (l.style.strokeDashoffset = 0)));
-    }
+    // cut line + scissors
+    const line = document.createElement('div');
+    line.className = 'cut-line';
+    const cutter = document.createElement('div');
+    cutter.className = 'cutter';
+    cutter.innerHTML = `<svg viewBox="0 0 64 32" aria-hidden="true">
+      <g class="blade a"><path d="M24 16 L62 13"/><circle cx="9" cy="7" r="6"/><path d="M13 11 L24 16"/></g>
+      <g class="blade b"><path d="M24 16 L62 19"/><circle cx="9" cy="25" r="6"/><path d="M13 21 L24 16"/></g>
+      <circle class="pivot" cx="24" cy="16" r="2"/></svg>`;
+    loader.append(line, cutter);
 
-    const flash = document.createElement('div');
-    flash.className = 'flash';
-    loader.appendChild(flash);
-    flash.animate([{ opacity: .7 }, { opacity: 0 }], { duration: 400 });
+    const snipDur = Math.round(Math.min(1500, Math.max(900, W * 1.1)));
+    const size = cutter.offsetWidth || 96;
+    const ease = 'cubic-bezier(.45,.05,.55,.95)';
+    const opts = { duration: snipDur, easing: ease, fill: 'forwards' };
 
-    // build shards (two triangles per cell)
-    const shards = [];
-    const px = (p) => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`;
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c + 1], e = pts[r + 1][c];
-        const tris = Math.random() > .5 ? [[a, b, d], [a, d, e]] : [[a, b, e], [b, d, e]];
-        tris.forEach((t) => {
-          const s = document.createElement('div');
-          s.className = 'shard';
-          s.style.clipPath = `polygon(${t.map(px).join(',')})`;
-          shardsEl.appendChild(s);
-          const mx = (t[0][0] + t[1][0] + t[2][0]) / 3, my = (t[0][1] + t[1][1] + t[2][1]) / 3;
-          shards.push({ s, mx, my });
-        });
-      }
-    }
+    cutter.animate([{ transform: `translate(${-size}px,-50%)` }, { transform: `translate(${W}px,-50%)` }], opts);
+    line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], opts);
 
-    loader.classList.add('shaking');
-    showSite(); // home sits underneath
-
-    const maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+    // slide halves apart after the cut
     setTimeout(() => {
-      let done = 0;
-      shards.forEach(({ s, mx, my }) => {
-        const dx = mx - cx, dy = my - cy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const push = 120 + Math.random() * 260;
-        const tx = (dx / dist) * push * .6 + (Math.random() - .5) * 120;
-        const ty = H * (.5 + Math.random() * .6) + (dy / dist) * push * .3;
-        const rot = (Math.random() - .5) * 120;
-        const delay = (dist / maxD) * 260 + Math.random() * 80;
-        const anim = s.animate([
-          { transform: 'translate(0,0) rotate(0deg)', opacity: 1, transformOrigin: `${mx}px ${my}px` },
-          { transform: `translate(${tx}px,${ty}px) rotate(${rot}deg)`, opacity: 0, transformOrigin: `${mx}px ${my}px` },
-        ], { duration: 1100 + Math.random() * 400, delay, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' });
-        anim.onfinish = () => { if (++done === shards.length) loader.remove(); };
-      });
-      cracksEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-    }, 420);
+      showSite();
+      const dur = 900;
+      const slide = { duration: dur, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' };
+      top.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-H / 2 - 4}px)` }], slide);
+      const last = bottom.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${H / 2 + 4}px)` }], slide);
+      line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
+      cutter.remove();
+      last.onfinish = () => loader.remove();
+    }, snipDur + 120);
   }
 
-  enterBtn.addEventListener('click', (e) => {
+  enterBtn.addEventListener('click', () => {
     enterBtn.disabled = true;
     if (reduced) {
       loader.style.transition = 'opacity .4s';
@@ -121,10 +96,7 @@
       setTimeout(() => loader.remove(), 400);
       return;
     }
-    const r = enterBtn.getBoundingClientRect();
-    const cx = e.clientX || r.left + r.width / 2;
-    const cy = e.clientY || r.top + r.height / 2;
-    breakGlass(cx, cy);
+    cutScreen();
   });
 
   // ----- Nav -----
